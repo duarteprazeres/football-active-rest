@@ -1,0 +1,60 @@
+# NOTE: this file is the package's "identity card". It is what `pip install -e .`
+# reads to learn the name, the dependencies and where the code lives.
+
+[build-system]
+# tool that builds/installs the package (setuptools is the default and needs no extra configuration)
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "football-active-rest"        # name on PyPI (import: football_active_rest)
+version = "1.0.0"
+description = "Evaluating rest as a tactical decision in football tracking data."
+readme = "README.md"
+license = { file = "LICENSE.md" }
+requires-python = ">=3.10"           # minimum supported version
+# Dependencies that USERS of the package need.
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",    # Savitzky-Golay smoothing filter
+    "pandas>=2.2",   # >=2.2: groupby.apply(include_groups=False)
+    "kloppy>=3.15",   # reads tracking data from several providers
+    "pyarrow>=14",    # Parquet read/write engine
+]
+
+# Development only (notebooks, tests, notebook cleaning). Install with `pip install -e ".[dev]"`.
+[project.optional-dependencies]
+dev = [
+    "pytest>=7",
+    "matplotlib>=3.7",
+    "jupyter",
+    "nbconvert",
+    "nbformat",
+    "nbstripout",
+    "pre-commit",
+    "tabulate",   # needed by pandas to write markdown tables
+]
+
+# To draw the clips (PNG and GIF): `pip install -e ".[plot]"`. Everything else works without it.
+plot = [
+    "matplotlib>=3.7",
+    "Pillow>=10",
+]
+
+# "src" layout: the code lives in src/football_active_rest/ and not in the root.
+# Advantage: tests import the INSTALLED package, not the local folder by accident.
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# Pre-calibrated defaults shipped inside the package (src/football_active_rest/data/defaults.json).
+[tool.setuptools.package-data]
+football_active_rest = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# NOTE: lets the tests run without `pip install -e .` (on macOS, the editable-mode .pth file
+# sometimes ends up "hidden" and Python ignores it).
+# "." lets tests import factories from each other (`from tests.test_geometry import make_state`): without it, plain
+# `pytest` (the CI one) failed, while `python -m pytest` hid the problem by adding the current folder to the path.
+pythonpath = ["src", "."]
+markers = ["data: needs the SkillCorner files in data/raw (skipped when absent)"]

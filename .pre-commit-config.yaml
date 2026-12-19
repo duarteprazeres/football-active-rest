@@ -1,0 +1,8 @@
+# NOTE: runs before each `git commit` (after `pre-commit install`).
+# The `nbstripout` hook strips notebook outputs (plots, tables), which are
+# heavy and bloat the git history. Only code and text are kept.
+repos:
+  - repo: https://github.com/kynan/nbstripout
+    rev: 0.8.1
+    hooks:
+      - id: nbstripout

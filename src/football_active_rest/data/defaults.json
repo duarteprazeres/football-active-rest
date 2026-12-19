@@ -1,0 +1,559 @@
+{
+ "schema_version": 1,
+ "description": "Pre-calibrated defaults of the football-active-rest method (A-League 2024/25, 20 matches), so that a single match can be classified without the full league.",
+ "model": {
+  "defence_variant": "compact_half_d33",
+  "attack_offside": "dynamic_d33",
+  "horizon_s": 3.0,
+  "replan": {
+   "step_s": 0.3,
+   "delay_s": 0.3,
+   "look_s": 1.0,
+   "window_s": 3.0
+  },
+  "defence_parameters": {
+   "w_opp": 1.0,
+   "w_block": 0.5,
+   "space_floor": 1e-30,
+   "line_drop_margin_m": 0.5
+  },
+  "attack_parameters": {
+   "offside_margin_m": 0.0
+  },
+  "marker_max_dist_m": 12.0,
+  "chase_gain_s": 0.5,
+  "pitch_control": {
+   "cell_m": 2.5,
+   "tau_s": 0.6
+  },
+  "source": "Adopted space model of the study (compact half-pitch defence, dynamic attacking offside rule); every other setting as in the baseline run."
+ },
+ "rest": {
+  "max_speed_kmh": 6.0,
+  "min_duration_s": 3.0,
+  "frame_rate_hz": 10,
+  "min_confidence": 0.5,
+  "confidence_tau_s": 8.7,
+  "context_conf_min": 0.7,
+  "moments": [
+   "off_org",
+   "def_org",
+   "off_trans",
+   "def_trans"
+  ]
+ },
+ "threat_surface": {
+  "description": "Expected threat xT(x, y), attacking towards +x, origin at the pitch centre, nodes cover the whole pitch end to end.",
+  "length_m": 106.0,
+  "width_m": 68.0,
+  "cell_m": 5.0,
+  "shape": [
+   22,
+   14
+  ],
+  "values": [
+   [
+    0.005418,
+    0.005333,
+    0.00498,
+    0.0046,
+    0.003957,
+    0.003359,
+    0.003109,
+    0.003071,
+    0.003437,
+    0.00397,
+    0.004549,
+    0.00483,
+    0.004932,
+    0.005077
+   ],
+   [
+    0.00497,
+    0.004625,
+    0.004023,
+    0.003478,
+    0.002879,
+    0.002324,
+    0.002056,
+    0.002001,
+    0.002387,
+    0.002957,
+    0.003539,
+    0.003848,
+    0.004122,
+    0.004378
+   ],
+   [
+    0.004263,
+    0.003647,
+    0.002817,
+    0.002197,
+    0.001723,
+    0.001277,
+    0.000982,
+    0.000941,
+    0.00134,
+    0.001896,
+    0.002457,
+    0.00276,
+    0.003249,
+    0.003616
+   ],
+   [
+    0.003487,
+    0.0028,
+    0.002041,
+    0.001651,
+    0.001463,
+    0.001191,
+    0.000975,
+    0.000955,
+    0.001244,
+    0.001567,
+    0.001953,
+    0.002201,
+    0.002777,
+    0.003172
+   ],
+   [
+    0.002865,
+    0.002291,
+    0.001669,
+    0.001433,
+    0.001325,
+    0.001226,
+    0.001117,
+    0.001222,
+    0.001402,
+    0.001583,
+    0.001791,
+    0.001949,
+    0.00247,
+    0.002808
+   ],
+   [
+    0.002344,
+    0.001968,
+    0.001556,
+    0.00144,
+    0.00136,
+    0.001322,
+    0.00144,
+    0.001559,
+    0.001702,
+    0.001718,
+    0.001832,
+    0.001906,
+    0.002306,
+    0.002601
+   ],
+   [
+    0.002178,
+    0.001941,
+    0.001632,
+    0.001581,
+    0.001467,
+    0.00166,
+    0.001864,
+    0.002073,
+    0.00207,
+    0.00207,
+    0.002079,
+    0.002039,
+    0.002243,
+    0.002417
+   ],
+   [
+    0.002256,
+    0.002062,
+    0.001851,
+    0.001872,
+    0.001896,
+    0.002202,
+    0.002406,
+    0.002648,
+    0.002644,
+    0.002796,
+    0.002728,
+    0.002601,
+    0.002628,
+    0.002778
+   ],
+   [
+    0.002517,
+    0.002351,
+    0.002208,
+    0.002359,
+    0.002498,
+    0.003027,
+    0.003138,
+    0.00359,
+    0.003572,
+    0.003721,
+    0.003365,
+    0.003006,
+    0.002968,
+    0.003051
+   ],
+   [
+    0.002853,
+    0.00269,
+    0.002604,
+    0.002879,
+    0.0032,
+    0.003754,
+    0.00408,
+    0.004716,
+    0.004917,
+    0.004848,
+    0.004269,
+    0.003871,
+    0.003735,
+    0.003737
+   ],
+   [
+    0.003201,
+    0.003132,
+    0.003277,
+    0.003799,
+    0.004367,
+    0.005066,
+    0.00557,
+    0.006157,
+    0.006334,
+    0.006141,
+    0.00553,
+    0.005022,
+    0.004681,
+    0.004533
+   ],
+   [
+    0.003897,
+    0.004044,
+    0.004405,
+    0.005025,
+    0.005942,
+    0.007014,
+    0.0081,
+    0.008549,
+    0.008678,
+    0.008105,
+    0.007424,
+    0.006588,
+    0.005984,
+    0.005591
+   ],
+   [
+    0.004918,
+    0.005228,
+    0.005991,
+    0.007044,
+    0.008935,
+    0.010929,
+    0.012866,
+    0.013044,
+    0.012553,
+    0.01108,
+    0.009881,
+    0.008425,
+    0.007553,
+    0.006997
+   ],
+   [
+    0.00617,
+    0.006742,
+    0.007857,
+    0.009709,
+    0.012815,
+    0.015885,
+    0.018503,
+    0.018485,
+    0.017523,
+    0.015003,
+    0.013086,
+    0.010668,
+    0.009295,
+    0.008213
+   ],
+   [
+    0.007849,
+    0.008509,
+    0.010289,
+    0.013436,
+    0.017776,
+    0.02268,
+    0.026361,
+    0.026918,
+    0.0246,
+    0.020475,
+    0.016869,
+    0.013343,
+    0.011363,
+    0.010108
+   ],
+   [
+    0.010359,
+    0.011212,
+    0.013757,
+    0.017749,
+    0.02375,
+    0.03087,
+    0.036158,
+    0.036411,
+    0.032408,
+    0.026484,
+    0.021468,
+    0.016623,
+    0.013579,
+    0.011928
+   ],
+   [
+    0.013973,
+    0.015085,
+    0.018557,
+    0.023645,
+    0.031376,
+    0.040833,
+    0.049451,
+    0.050931,
+    0.045137,
+    0.035282,
+    0.026697,
+    0.02052,
+    0.017184,
+    0.016164
+   ],
+   [
+    0.019019,
+    0.021046,
+    0.025823,
+    0.03268,
+    0.042326,
+    0.054016,
+    0.064525,
+    0.067194,
+    0.05933,
+    0.046499,
+    0.034169,
+    0.026418,
+    0.021757,
+    0.020021
+   ],
+   [
+    0.026452,
+    0.032289,
+    0.041694,
+    0.054491,
+    0.065356,
+    0.076449,
+    0.085344,
+    0.088077,
+    0.080985,
+    0.068303,
+    0.052945,
+    0.041171,
+    0.032373,
+    0.029304
+   ],
+   [
+    0.038311,
+    0.0494,
+    0.067539,
+    0.09391,
+    0.120406,
+    0.135702,
+    0.143029,
+    0.139414,
+    0.136409,
+    0.118726,
+    0.093833,
+    0.067483,
+    0.049714,
+    0.041933
+   ],
+   [
+    0.058628,
+    0.075878,
+    0.104194,
+    0.144561,
+    0.192977,
+    0.237347,
+    0.26938,
+    0.2639,
+    0.237206,
+    0.189164,
+    0.143854,
+    0.104843,
+    0.07567,
+    0.062001
+   ],
+   [
+    0.075209,
+    0.095681,
+    0.130621,
+    0.180937,
+    0.25088,
+    0.326219,
+    0.385422,
+    0.3802,
+    0.327819,
+    0.247118,
+    0.180808,
+    0.131924,
+    0.0947,
+    0.07597
+   ]
+  ],
+  "source": "Expected-threat surface fitted on the 20 matches (scripts/fit_pass_model.py); same values as the baseline run."
+ },
+ "damping": {
+  "description": "Causal velocity estimator (Savitzky-Golay window and order, past frames only) and damping (k seconds, m) of the other players' projected motion.",
+  "estimator_window": 5,
+  "estimator_order": 2,
+  "k_s": 1.175173,
+  "m": 0.760791,
+  "projection_horizon_s": 1.3,
+  "source": "Sums pooled over the 20 matches of the preparation step (the pipeline itself uses the other 19 per evaluated match; the spread of k across matches is 1.159-1.184)."
+ },
+ "reposition_thresholds": {
+  "description": "Excess threshold delta (value units of the space model) above which a rest is classed 'reposition': P90 of the opportunity cost of decisions outside rests, by moment and tercile of the ball's xT.",
+  "quantile": 0.9,
+  "by_moment": {
+   "off_org": {
+    "tercile_edges": [
+     0.003566,
+     0.010871
+    ],
+    "delta": [
+     0.613861,
+     2.091096,
+     2.784989
+    ]
+   },
+   "def_org": {
+    "tercile_edges": [
+     0.004364,
+     0.013463
+    ],
+    "delta": [
+     0.273529,
+     0.60441,
+     1.391296
+    ]
+   },
+   "off_trans": {
+    "tercile_edges": [
+     0.002414,
+     0.005542
+    ],
+    "delta": [
+     0.174697,
+     0.574561,
+     2.335729
+    ]
+   },
+   "def_trans": {
+    "tercile_edges": [
+     0.002747,
+     0.008476
+    ],
+    "delta": [
+     0.218102,
+     0.255653,
+     0.982564
+    ]
+   }
+  },
+  "source": "Median over the 20 leave-one-match-out values of the adopted space model (full range across matches up to 14% of the median)."
+ },
+ "physical_profile": {
+  "description": "Median physical profile per position group, used when a player has too little data (v_max m/s, a0 m/s^2, d_max m/s^2).",
+  "by_position": {
+   "central_midfielder": {
+    "v_max": 7.7246,
+    "a0": 5.7884,
+    "d_max": 4.236
+   },
+   "centre_back": {
+    "v_max": 7.8641,
+    "a0": 5.8006,
+    "d_max": 4.1856
+   },
+   "centre_forward": {
+    "v_max": 8.018,
+    "a0": 5.8819,
+    "d_max": 4.3038
+   },
+   "defensive_midfielder": {
+    "v_max": 7.6503,
+    "a0": 5.6244,
+    "d_max": 4.189
+   },
+   "full_back": {
+    "v_max": 8.1355,
+    "a0": 6.0926,
+    "d_max": 4.57
+   },
+   "winger": {
+    "v_max": 8.0821,
+    "a0": 6.0892,
+    "d_max": 4.4746
+   }
+  },
+  "source": "data/processed/player_profile.parquet, median over the players of each position group."
+ },
+ "pass_model": {
+  "features": [
+   "const",
+   "dist_10m",
+   "dist_10m_sq",
+   "logit_clean",
+   "margin_s",
+   "pressure_recv",
+   "cos_forward"
+  ],
+  "coef": [
+   3.5663253468005736,
+   -0.5725423279057438,
+   0.0,
+   0.2543934365716701,
+   0.0,
+   -3.4187327530327134,
+   0.0004967337039715103
+  ]
+ },
+ "loss_model": {
+  "features": [
+   "const",
+   "pressure_carrier",
+   "n_opp_8m",
+   "carrier_x_own",
+   "best_option_p",
+   "n_good_options",
+   "carrier_speed"
+  ],
+  "coef": [
+   0.08969854456998225,
+   1.7338072731091738,
+   0.6210503501604163,
+   -0.04919052933873268,
+   -3.1533146145234707,
+   -0.18355840252132846,
+   0.5357612809140265
+  ],
+  "mean_p": 0.09194606085894613
+ },
+ "clip_selection": {
+  "min_frac_detected": 0.9,
+  "min_mean_conf": 0.9,
+  "min_context_conf": 0.8,
+  "max_per_match": 1,
+  "source": "Clip selection thresholds of the highlight reel of the study."
+ },
+ "player_summary": {
+  "min_games": 3,
+  "min_classified": 60,
+  "source": "Eligibility thresholds of the player profile (at least 3 matches and 60 classified rests)."
+ }
+}

@@ -1,0 +1,30 @@
+# NOTE: continuous integration. On every push and pull request, GitHub installs the
+# package in a clean environment and runs the tests.
+# It runs on several Python versions (the minimum supported, 3.10, and the latest ones)
+# to catch code that only works on one version.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false          # if one version fails, the others keep running
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -e ".[dev]"
+      # CI has no data/raw (it is GBs), so only the synthetic tests run;
+      # tests with real data are skipped automatically.
+      # the installed package must be importable outside pytest (which uses pythonpath=src and could hide a broken install)
+      - run: python -c "import football_active_rest; print(football_active_rest.__file__)"
+      - run: pytest -m "not data"
